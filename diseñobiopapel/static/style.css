@@ -1,0 +1,597 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 5px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead th {
+    background-color: #d9e2f3;
+    font-weight: bold;
+}
+
+.second-table thead th {
+    background-color: #d9ead3;
+}
+
+tbody td {
+    background-color: #fff;
+}
+
+.yellow {
+    background-color: #ffff00;
+}
+
+.green {
+    background-color: #00b050;
+    color: white;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 2.5px solid #b7c9a5;
+    border-radius: 2px;
+    background: #fff;
+    padding: 0;
+    height: 40px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+}
+
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    background: #fff;
+    padding: 0 8px;
+    height: 40px;
+    font-size: 16px;
+    text-align: left;
+    outline: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+select.calif-10 { background: #c00000; color: #fff; }
+select.calif-9, select.calif-8 { background: #ff0000; color: #fff; }
+select.calif-7, select.calif-6, select.calif-5 { background: #ffc000; color: #000; }
+select.calif-4, select.calif-3, select.calif-2 { background: #ffff00; color: #000; }
+select.calif-1 { background: #92d050; color: #000; }
+
+input[type="checkbox"] {
+    width: 100%;
+}
+
+.reference-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+}
+
+.reference-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reference-table {
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+.reference-table th {
+    background-color: #d9e2f3;
+}
+
+.reference-table-fails th {
+    background-color: #f2f2f2;
+}
+
+.reference-table-fails tbody td {
+    font-weight: bold;
+}
+
+/* Colores para la columna Calif. en la tabla de referencia de fallas */
+.calif-10 { background-color: #c00000; color: white; }
+.calif-9, .calif-8 { background-color: #ff0000; color: white; }
+.calif-7 { background-color: #ffc000; }
+.calif-6, .calif-5 { background-color: #ffc000; }
+.calif-4, .calif-3, .calif-2 { background-color: #ffff00; }
+.calif-1 { background-color: #92d050; }
+
+.add-row-btn {
+    display: block;
+    margin: 10px 0 20px auto;
+    padding: 8px 16px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.add-row-btn.hidden {
+    display: none;
+}
+
+.red {
+    background-color: #ff0000; /* Red */
+    color: white;
+}
+
+/* Styles for the new design interface */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #2c7a2c, #4a9d4a);
+    color: white;
+    border-radius: 8px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 12px 24px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.nav-btn:hover {
+    background-color: #0056b3;
+}
+
+.nav-btn.active {
+    background-color: #28a745;
+}
+
+.form-section, .table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.form-section h2, .table-section h2 {
+    color: #2c7a2c;
+    border-bottom: 2px solid #2c7a2c;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 2.5px solid #b7c9a5;
+    border-radius: 2px;
+    background: #fff;
+    padding: 8px;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+#registrosTable {
+    font-size: 12px;
+    min-width: 800px;
+}
+
+#registrosTable th {
+    background-color: #2c7a2c;
+    color: white;
+}
+
+#registrosTable td input,
+#registrosTable td select {
+    font-size: 12px;
+    height: 30px;
+    padding: 2px 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    margin-top: 40px;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .nav-btn {
+        width: 200px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Styles for Risk Management Tables - Exact match to images */
+.main-risk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin: 20px 0;
+    background: white;
+}
+
+.main-risk-table th {
+    border: 1px solid #333;
+    padding: 8px 4px;
+    text-align: center;
+    font-weight: bold;
+    background-color: #f0f0f0;
+}
+
+.main-risk-table td {
+    border: 1px solid #ccc;
+    padding: 4px 2px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Column widths based on image */
+.main-risk-table .process-col {
+    width: 6%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .risk-opportunity-col {
+    background-color: #d9e2f3;
+}
+
+.main-risk-table .date-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .description-col {
+    width: 12%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .consequence-col {
+    width: 10%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .impact-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .probability-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .level-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .control-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .efficacy-col {
+    width: 6%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .outputs-col {
+    background-color: #d9e2f3;
+}
+
+.main-risk-table .verification-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .residual-impact-col {
+    width: 6%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .residual-probability-col {
+    width: 6%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .residual-level-col {
+    width: 6%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .effective-col {
+    width: 8%;
+    background-color: #e6e6e6;
+}
+
+.main-risk-table .sub-header {
+    background-color: #f8f8f8;
+    font-size: 9px;
+    font-weight: normal;
+}
+
+/* Input styles */
+.main-risk-table input[type="text"] {
+    width: 100%;
+    border: 1px solid #999;
+    padding: 2px 4px;
+    font-size: 9px;
+    text-align: center;
+    background: white;
+    box-sizing: border-box;
+}
+
+.main-risk-table input[type="date"] {
+    width: 100%;
+    border: 1px solid #999;
+    padding: 2px;
+    font-size: 8px;
+    text-align: center;
+    background: white;
+    box-sizing: border-box;
+}
+
+.main-risk-table input[type="checkbox"] {
+    width: 100%;
+    height: 12px;
+    margin: 0;
+    transform: scale(1.1);
+}
+
+.main-risk-table select {
+    width: 100%;
+    border: 1px solid #999;
+    padding: 2px;
+    font-size: 8px;
+    text-align: center;
+    background: white;
+    box-sizing: border-box;
+}
+
+/* Reassessment section */
+.reassessment-section {
+    margin: 40px 0;
+    padding: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.reassessment-section h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.reassessment-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.reassessment-table th {
+    background-color: #2c7a2c;
+    color: white;
+    border: 1px solid #1a5c1a;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.reassessment-table td {
+    border: 1px solid #ccc;
+    padding: 6px;
+    text-align: center;
+    background-color: white;
+}
+
+.reassessment-table select {
+    width: 100%;
+    border: 1px solid #999;
+    padding: 4px;
+    font-size: 10px;
+    text-align: center;
+    background: white;
+}
+
+/* Action buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.action-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background-color 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fafafa;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .main-risk-table {
+        font-size: 9px;
+    }
+    
+    .main-risk-table th,
+    .main-risk-table td {
+        padding: 6px 2px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        overflow-x: auto;
+    }
+    
+    .main-risk-table {
+        min-width: 1200px;
+        font-size: 8px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .action-btn {
+        width: 200px;
+    }
+}
+

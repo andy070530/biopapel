@@ -1,0 +1,117 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 5px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+thead th {
+    background-color: #d9e2f3;
+    font-weight: bold;
+}
+
+.second-table thead th {
+    background-color: #d9ead3;
+}
+
+tbody td {
+    background-color: #fff;
+}
+
+.yellow {
+    background-color: #ffff00;
+}
+
+.green {
+    background-color: #00b050;
+    color: white;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    padding: 4px;
+}
+
+input[type="checkbox"] {
+    width: 100%;
+}
+
+.reference-container {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #000;
+}
+
+.reference-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reference-table {
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+.reference-table th {
+    background-color: #d9e2f3;
+}
+
+.reference-table-fails th {
+    background-color: #f2f2f2;
+}
+
+.reference-table-fails tbody td {
+    font-weight: bold;
+}
+
+/* Colores para la columna Calif. en la tabla de referencia de fallas */
+.calif-10 { background-color: #c00000; color: white; }
+.calif-9, .calif-8 { background-color: #ff0000; color: white; }
+.calif-7 { background-color: #ffc000; }
+.calif-6, .calif-5 { background-color: #ffc000; }
+.calif-4, .calif-3, .calif-2 { background-color: #ffff00; }
+.calif-1 { background-color: #92d050; }
+
+.add-row-btn {
+    display: block;
+    margin: 10px 0 20px auto;
+    padding: 8px 16px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.add-row-btn.hidden {
+    display: none;
+}
+
+.red {
+    background-color: #ff0000; /* Red */
+    color: white;
+}

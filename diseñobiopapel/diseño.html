@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Gestión de Riesgo y Oportunidades</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid black;
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .title-section {
+            flex: 1;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin: 12px 0 8px 0;
+        }
+        
+        .logo-section img {
+            max-width: 240px;
+            height: auto;
+            border-radius: 8px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 30px;
+            font-size: 18px;
+            font-weight: normal;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-success:hover {
+            background: #229954;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .reference-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .reference-btn:hover {
+            background: #c0392b;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .tables-container {
+            display: block;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .table-section {
+            display: none;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .table-section.active {
+            display: block;
+        }
+        
+        .table-section h3 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .reference-table th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .reference-table td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .reference-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .reference-table tr:hover {
+            background-color: #e8f4f8;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .form-section-full {
+            flex: 1;
+            width: 100%;
+        }
+        
+        .matrix-section {
+            flex: 2;
+            min-width: 600px;
+        }
+        
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 10px 14px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-container">
+            <div class="title-section">
+                <div class="logo-section">
+                    <img src="static/image.png" alt="biopapel" />
+                </div>
+                <h1>SISTEMAS DE GESTIÓN DE RIESGO Y OPORTUNIDADES</h1>
+                <h2>Identificación y Evaluación de Riesgo</h2>
+            </div>
+
+        </div>
+
+        <div class="button-container">
+            <button type="button" class="reference-btn" onclick="mostrarTablasReferencia()">
+                Ver Tablas de Referencia
+            </button>
+        </div>
+
+        <div class="main-content">
+                <!-- Formulario principal -->
+                <div class="form-section form-section-full">
+                    <form id="formularioRiesgo">
+                        <div class="form-group">
+                            <label for="proceso">PROCESO:</label>
+                            <textarea id="proceso" name="proceso" placeholder="Ingrese el proceso..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tipo">TIPO:</label>
+                            <select id="tipo" name="tipo">
+                                <option value="">Seleccione una opción</option>
+                                <option value="riesgo">RIESGO</option>
+                                <option value="oportunidad">OPORTUNIDAD</option>
+                                <option value="nueva">NUEVA</option>
+                                <option value="actualizacion">ACTUALIZACIÓN</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fecha">NUEVA ACTUALIZACIÓN:</label>
+                            <input type="text" id="fecha" name="fecha" class="datepicker" placeholder="YYYY-MM-DD">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="descripcion">DESCRIPCIÓN:</label>
+                            <textarea id="descripcion" name="descripcion" placeholder="Ingrese la descripción..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="consecuencia">CONSECUENCIA:</label>
+                            <textarea id="consecuencia" name="consecuencia" placeholder="Ingrese la consecuencia..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="impacto">IMPACTO:</label>
+                            <select id="impacto" name="impacto">
+                                <option value="">Seleccione un valor</option>
+                                <option value="1">1 - Nivel</option>
+                                <option value="4">4 - Moderado</option>
+                                <option value="7">7 - Alto</option>
+                                <option value="10">10 - Extremo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ocurrencia">OCURRENCIA:</label>
+                            <select id="ocurrencia" name="ocurrencia">
+                                <option value="">Seleccione un valor</option>
+                                <option value="10">10</option>
+                                <option value="9">9</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deteccion">DETECCIÓN:</label>
+                            <select id="deteccion" name="deteccion">
+                                <option value="">Seleccione un valor</option>
+                                <option value="10">10</option>
+                                <option value="9">9</option>
+                                <option value="8">8</option>
+                                <option value="7">7</option>
+                                <option value="6">6</option>
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                                <option value="1">1</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nivelRiesgo">NIVEL DE RIESGO:</label>
+                            <input type="text" id="nivelRiesgo" name="nivelRiesgo" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="controlExistente">CONTROL EXISTENTE:</label>
+                            <textarea id="controlExistente" name="controlExistente" placeholder="Ingrese el control existente..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="eficaciaControl">EFICACIA DE CONTROL:</label>
+                            <select id="eficaciaControl" name="eficaciaControl">
+                                <option value="">Seleccione un valor</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="salidasAfectadasBeneficio">SALIDAS AFECTADAS/BENEFICIO:</label>
+                            <select id="salidasAfectadasBeneficio" name="salidasAfectadasBeneficio">
+                                <option value="">Seleccione una opción</option>
+                                <option value="CP">CP - Calidad del producto</option>
+                                <option value="IP">IP - Inocuidad del producto</option>
+                                <option value="SG">SG - Sistema de gestión</option>
+                                <option value="SC">SC - Satisfacción del cliente</option>
+                                <option value="SO">SO - Seguridad ocupacional</option>
+                                <option value="MA">MA - Medio ambiente</option>
+                            </select>
+                        </div>
+                        
+                        <h3 style="text-align: center; color: #2c3e50; margin: 30px 0 20px 0; font-size: 20px;">MATRIZ DE ACCIONES ADICIONALES Y REEVALUACIÓN DE RIESGO</h3>
+                        
+                        <div class="form-group">
+                            <label for="diagnosticoInicial">DIAGNÓSTICO INICIAL (RIESGO NO APROVECHADO/OPORTUNIDAD):</label>
+                            <textarea id="diagnosticoInicial" name="diagnosticoInicial" placeholder="Ingrese diagnóstico inicial..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="salidasAfectadas">SALIDAS AFECTADAS:</label>
+                            <select id="salidasAfectadas" name="salidasAfectadas">
+                                <option value="">Seleccione una opción</option>
+                                <option value="CP">CP - Calidad del producto</option>
+                                <option value="IP">IP - Inocuidad del producto</option>
+                                <option value="SG">SG - Sistema de gestión</option>
+                                <option value="SO">SO - Seguridad ocupacional</option>
+                                <option value="MA">MA - Medio ambiente</option>
+                                <option value="SC">SC - Satisfacción del cliente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="tratamiento">TRATAMIENTO:</label>
+                            <textarea id="tratamiento" name="tratamiento" placeholder="Ingrese tratamiento..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="accionAdicional">ACCIÓN ADICIONAL PARA TRATAR EL RIESGO U POTENCIAR OPORTUNIDAD:</label>
+                            <textarea id="accionAdicional" name="accionAdicional" placeholder="Ingrese acción adicional..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fechaEstablecimiento">FECHA DE ESTABLECIMIENTO DE LA ACCIÓN ADICIONAL:</label>
+                            <input type="text" id="fechaEstablecimiento" name="fechaEstablecimiento" class="datepicker" placeholder="YYYY-MM-DD">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="resultadosEsperados">RESULTADOS ESPERADOS:</label>
+                            <textarea id="resultadosEsperados" name="resultadosEsperados" placeholder="Ingrese resultados esperados..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recursosRequeridos">RECURSOS REQUERIDOS:</label>
+                            <textarea id="recursosRequeridos" name="recursosRequeridos" placeholder="Ingrese recursos requeridos..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="responsable">RESPONSABLE:</label>
+                            <input type="text" id="responsable" name="responsable" placeholder="Ingrese responsable...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fechaCumplimiento">FECHA DE CUMPLIMIENTO:</label>
+                            <input type="text" id="fechaCumplimiento" name="fechaCumplimiento" class="datepicker" placeholder="YYYY-MM-DD">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evidencia">EVIDENCIA DE LA ACCIÓN:</label>
+                            <textarea id="evidencia" name="evidencia" placeholder="Ingrese evidencia..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quienVerifica">QUIEN VERIFICA:</label>
+                            <input type="text" id="quienVerifica" name="quienVerifica" placeholder="Ingrese quien verifica...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fechaVerificacion">FECHA DE VERIFICACIÓN:</label>
+                            <input type="text" id="fechaVerificacion" name="fechaVerificacion" class="datepicker" placeholder="YYYY-MM-DD">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="resultado">RESULTADO:</label>
+                            <textarea id="resultado" name="resultado" placeholder="Ingrese resultado..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="conclusion">CONCLUSIÓN:</label>
+                            <textarea id="conclusion" name="conclusion" placeholder="Ingrese conclusión..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="impactoMatriz">IMPACTO:</label>
+                            <select id="impactoMatriz" name="impactoMatriz">
+                                <option value="">Seleccione</option>
+                                <option value="1">1</option>
+                                <option value="4">4</option>
+                                <option value="7">7</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ocurrenciaMatriz">OCURRENCIA:</label>
+                            <select id="ocurrenciaMatriz" name="ocurrenciaMatriz">
+                                <option value="">Seleccione</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deteccionMatriz">DETECCIÓN:</label>
+                            <select id="deteccionMatriz" name="deteccionMatriz">
+                                <option value="">Seleccione</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="probabilidadResidual">PROBABILIDAD RESIDUAL:</label>
+                            <input type="text" id="probabilidadResidual" name="probabilidadResidual" placeholder="Ingrese probabilidad residual...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="efectivaAccion">EFECTIVA LA ACCIÓN (SI/NO):</label>
+                            <select id="efectivaAccion" name="efectivaAccion">
+                                <option value="">Seleccione</option>
+                                <option value="SI">SI</option>
+                                <option value="NO">NO</option>
+                            </select>
+                        </div>
+                        
+                        <div class="button-container">
+                            <button type="button" class="btn" onclick="limpiarFormulario()">Limpiar</button>
+                            <button type="button" class="btn btn-success" onclick="guardarFormulario()">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para tablas de referencia -->
+    <div id="modalTablas" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h2 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">Tablas de Referencia para Evaluación de Riesgos</h2>
+
+            <div class="tabs-container">
+                <button type="button" class="tab-btn" id="tabImpacto" onclick="mostrarSeccionTabla('impacto')">IMPACTO</button>
+                <button type="button" class="tab-btn" id="tabOcurrencia" onclick="mostrarSeccionTabla('ocurrencia')">OCURRENCIA</button>
+                <button type="button" class="tab-btn" id="tabDeteccion" onclick="mostrarSeccionTabla('deteccion')">DETECCIÓN</button>
+            </div>
+            
+            <div class="tables-container">
+                <!-- Tabla de IMPACTO -->
+                <div class="table-section" id="tablaImpacto">
+                    <h3>TABLA 1. CRITERIOS DE IMPACTO PARA RIESGOS</h3>
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>Criterio</th>
+                                <th>Descripción</th>
+                                <th>Calificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">LEVE</td>
+                                <td>Afectación mínima en el cumplimiento de los objetivos del proceso y la no conformidad del producto será prácticamente imperceptible.</td>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">1</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">MODERADO</td>
+                                <td>Las tendencias en el cumplimiento de los objetivos comenzarán a mostrar irregularidades y la no conformidad del producto será detectada por algunos clientes internos y externos.</td>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">4</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">ALTO</td>
+                                <td>Los objetivos del proceso indicarán tendencias claras de incumplimiento y la conformidad del producto estará comprometida para la mayor parte de los clientes internos y externos, quienes sufren consecuencias apreciables.</td>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">7</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">EXTREMO</td>
+                                <td>Los objetivos del proceso no se cumplirán y el producto presentará un nivel de conformidad crítico, el cual será detectado por todos los clientes internos y externos, lo cual les afectará gravemente poniendo en riesgo su permanencia comercial con la organización.</td>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabla de OCURRENCIA -->
+                <div class="table-section" id="tablaOcurrencia">
+                    <h3>OCURRENCIA</h3>
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>Valor</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">10</td>
+                                <td>Muy Alta - Casi seguro que ocurra (más del 90% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">9</td>
+                                <td>Alta - Muy probable que ocurra (75-90% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">8</td>
+                                <td>Media Alta - Probable que ocurra (50-75% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">7</td>
+                                <td>Media - Posible que ocurra (25-50% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">6</td>
+                                <td>Media Baja - Poco probable (10-25% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">5</td>
+                                <td>Baja - Improbable (5-10% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFA500; color: white; font-weight: bold;">4</td>
+                                <td>Muy Baja - Muy improbable (1-5% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">3</td>
+                                <td>Minima - Raro (0.1-1% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">2</td>
+                                <td>Rara - Muy raro (0.01-0.1% de probabilidad)</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">1</td>
+                                <td>Casi Nunca - Extremadamente raro (menos del 0.01% de probabilidad)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Tabla de DETECCIÓN -->
+                <div class="table-section" id="tablaDeteccion">
+                    <h3>TABLA. CRITERIOS DE DETECCIÓN</h3>
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>Calificación</th>
+                                <th>Control de detección</th>
+                                <th>Paro de línea</th>
+                                <th>En la estación</th>
+                                <th>Operaciones subsecuentes</th>
+                                <th>Muestreo</th>
+                                <th>100%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">10</td>
+                                <td><strong>SIN OPORTUNIDAD DE DETECCIÓN</strong><br>Sin detección. No hay método de detección; la detección no se lleva a cabo en la planta o no se ha analizado.</td>
+                                <td>Manual</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #8B0000; color: white; font-weight: bold;">9</td>
+                                <td><strong>PROBABILIDAD DE DETECTARSE EN NINGUNA ETAPA</strong><br>Chequeo sensorial simple – periódico (ejemplos: comprobación visual o táctil).</td>
+                                <td>Manual</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">8</td>
+                                <td><strong>DETECCIÓN DEL PROBLEMA EN UN PROCESO SUBSECUENTE</strong><br>Auditoría aleatoria (ejemplos: inspecciones aleatorias, auditorías aleatorias, verificaciones aleatorias).</td>
+                                <td>Manual</td>
+                                <td>X</td>
+                                <td>X</td>
+                                <td>X</td>
+                                <td>-</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FF6B6B; color: white; font-weight: bold;">7</td>
+                                <td><strong>DETECCIÓN DEL PROBLEMA EN UN PROCESO SUBSECUENTE</strong><br>Medición por atributos – periódica / chequeo sensorial simple – 100% operación subsecuente.</td>
+                                <td>Manual</td>
+                                <td>-</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">6</td>
+                                <td><strong>DETECCIÓN DEL PROBLEMA EN EL ORIGEN</strong><br>Medición por atributos – operación subsecuente / medición por variable – periódica / chequeo sensorial simple – 100% en la estación.</td>
+                                <td>Manual</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFD700; color: black; font-weight: bold;">5</td>
+                                <td><strong>DETECCIÓN DEL PROBLEMA EN EL ORIGEN</strong><br>Chequeo sensorial simple – 100% operación en la estación / inspecciones visuales múltiples.</td>
+                                <td>Manual</td>
+                                <td>X</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #FFA500; color: white; font-weight: bold;">4</td>
+                                <td><strong>DETECCIÓN DEL PROBLEMA EN PROCESOS POSTERIORES</strong><br>Medición por atributos – en la estación / medición por variable – operaciones subsecuentes.</td>
+                                <td>Manual</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">2</td>
+                                <td><strong>DETECCIÓN DE ERRORES Y/O PREVENCIÓN DEL PROBLEMA</strong><br>Prevención del defecto – en la estación (no se puede ensamblar con el defecto).</td>
+                                <td>Automático</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                            <tr>
+                                <td style="background-color: #4CAF50; color: white; font-weight: bold;">1</td>
+                                <td><strong>NO APLICA DETECCIÓN / SE PREVIENEN LOS ERRORES</strong><br>Error proofed – el defecto no puede suceder.</td>
+                                <td>Automático</td>
+                                <td>X</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>X</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: #666; font-size: 14px;">
+                    <strong>Fórmula:</strong> NIVEL DE RIESGO = IMPACTO × OCURRENCIA × DETECCIÓN
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.flatpickr) {
+                flatpickr('.datepicker', {
+                    dateFormat: 'Y-m-d',
+                    allowInput: true,
+                    locale: 'es'
+                });
+            }
+        });
+
+        function limpiarFormulario() {
+            document.getElementById('formularioRiesgo').reset();
+            document.getElementById('nivelRiesgo').value = '';
+            // Limpiar estilos del campo nivel
+            const nivelInput = document.getElementById('nivelRiesgo');
+            nivelInput.style.backgroundColor = 'white';
+            nivelInput.style.color = '#333';
+            nivelInput.style.fontWeight = 'normal';
+        }
+        
+        async function guardarFormulario() {
+            const form = document.getElementById('formularioRiesgo');
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const res = await fetch('/guardar', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const payload = await res.json().catch(() => ({}));
+                if (!res.ok || payload.status !== 'ok') {
+                    const msg = payload.message || 'No se pudo guardar en MongoDB';
+                    alert(`Error: ${msg}`);
+                    return;
+                }
+
+                alert(`Guardado en MongoDB. ID: ${payload.id}`);
+            } catch (err) {
+                alert('Error de conexión al servidor. Verifica que app.py esté corriendo.');
+            }
+        }
+        
+        function limpiarNuevoFormulario() {
+            document.getElementById('formularioNuevo').reset();
+        }
+        // Funciones para el modal de tablas de referencia
+        function mostrarTablasReferencia() {
+            document.getElementById('modalTablas').style.display = 'block';
+            mostrarSeccionTabla('impacto');
+        }
+
+        function mostrarSeccionTabla(seccion) {
+            const tablas = {
+                impacto: 'tablaImpacto',
+                ocurrencia: 'tablaOcurrencia',
+                deteccion: 'tablaDeteccion'
+            };
+
+            const tabs = {
+                impacto: 'tabImpacto',
+                ocurrencia: 'tabOcurrencia',
+                deteccion: 'tabDeteccion'
+            };
+
+            Object.values(tablas).forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
+
+            Object.values(tabs).forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.classList.remove('active');
+            });
+
+            const tablaActiva = document.getElementById(tablas[seccion]);
+            const tabActivo = document.getElementById(tabs[seccion]);
+            if (tablaActiva) tablaActiva.classList.add('active');
+            if (tabActivo) tabActivo.classList.add('active');
+        }
+        
+        function cerrarModal() {
+            document.getElementById('modalTablas').style.display = 'none';
+        }
+        
+        // Cerrar modal al hacer clic fuera del contenido
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalTablas');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Calcular nivel de riesgo automáticamente
+        document.getElementById('impacto').addEventListener('change', calcularNivelRiesgo);
+        document.getElementById('ocurrencia').addEventListener('change', calcularNivelRiesgo);
+        document.getElementById('deteccion').addEventListener('change', calcularNivelRiesgo);
+        
+        function calcularNivelRiesgo() {
+            const impacto = parseFloat(document.getElementById('impacto').value) || 0;
+            const ocurrencia = parseFloat(document.getElementById('ocurrencia').value) || 0;
+            const deteccion = parseFloat(document.getElementById('deteccion').value) || 0;
+            
+            const nivelRiesgo = impacto * ocurrencia * deteccion;
+            document.getElementById('nivelRiesgo').value = Math.round(nivelRiesgo);
+            
+            // Colorear según el nivel de riesgo
+            const nivelInput = document.getElementById('nivelRiesgo');
+            
+            if (nivelRiesgo >= 1000) {
+                nivelInput.style.backgroundColor = '#8B0000'; // Rojo oscuro
+                nivelInput.style.color = 'white';
+                nivelInput.style.fontWeight = 'bold';
+            } else if (nivelRiesgo >= 500) {
+                nivelInput.style.backgroundColor = '#FF6B6B'; // Naranja
+                nivelInput.style.color = 'white';
+                nivelInput.style.fontWeight = 'bold';
+            } else if (nivelRiesgo >= 200) {
+                nivelInput.style.backgroundColor = '#FFD700'; // Amarillo
+                nivelInput.style.color = 'black';
+                nivelInput.style.fontWeight = 'bold';
+            } else if (nivelRiesgo >= 100) {
+                nivelInput.style.backgroundColor = '#FFA500'; // Ámbar
+                nivelInput.style.color = 'white';
+                nivelInput.style.fontWeight = 'bold';
+            } else if (nivelRiesgo >= 50) {
+                nivelInput.style.backgroundColor = '#4CAF50'; // Verde claro
+                nivelInput.style.color = 'white';
+                nivelInput.style.fontWeight = 'bold';
+            } else if (nivelRiesgo > 0) {
+                nivelInput.style.backgroundColor = '#27ae60'; // Verde
+                nivelInput.style.color = 'white';
+                nivelInput.style.fontWeight = 'bold';
+            } else {
+                nivelInput.style.backgroundColor = 'white';
+                nivelInput.style.color = '#333';
+                nivelInput.style.fontWeight = 'normal';
+            }
+        }
+
+        // Calcular probabilidad residual automáticamente
+        document.getElementById('impactoMatriz').addEventListener('change', calcularProbabilidadResidual);
+        document.getElementById('ocurrenciaMatriz').addEventListener('change', calcularProbabilidadResidual);
+        document.getElementById('deteccionMatriz').addEventListener('change', calcularProbabilidadResidual);
+
+        function calcularProbabilidadResidual() {
+            const impacto = parseFloat(document.getElementById('impactoMatriz').value) || 0;
+            const ocurrencia = parseFloat(document.getElementById('ocurrenciaMatriz').value) || 0;
+            const deteccion = parseFloat(document.getElementById('deteccionMatriz').value) || 0;
+
+            const probabilidadResidual = impacto * ocurrencia * deteccion;
+            document.getElementById('probabilidadResidual').value = Math.round(probabilidadResidual);
+
+            const probInput = document.getElementById('probabilidadResidual');
+
+            if (probabilidadResidual >= 1000) {
+                probInput.style.backgroundColor = '#8B0000'; // Rojo oscuro
+                probInput.style.color = 'white';
+                probInput.style.fontWeight = 'bold';
+            } else if (probabilidadResidual >= 500) {
+                probInput.style.backgroundColor = '#FF6B6B'; // Naranja
+                probInput.style.color = 'white';
+                probInput.style.fontWeight = 'bold';
+            } else if (probabilidadResidual >= 200) {
+                probInput.style.backgroundColor = '#FFD700'; // Amarillo
+                probInput.style.color = 'black';
+                probInput.style.fontWeight = 'bold';
+            } else if (probabilidadResidual >= 100) {
+                probInput.style.backgroundColor = '#FFA500'; // Ámbar
+                probInput.style.color = 'white';
+                probInput.style.fontWeight = 'bold';
+            } else if (probabilidadResidual >= 50) {
+                probInput.style.backgroundColor = '#4CAF50'; // Verde claro
+                probInput.style.color = 'white';
+                probInput.style.fontWeight = 'bold';
+            } else if (probabilidadResidual > 0) {
+                probInput.style.backgroundColor = '#27ae60'; // Verde
+                probInput.style.color = 'white';
+                probInput.style.fontWeight = 'bold';
+            } else {
+                probInput.style.backgroundColor = 'white';
+                probInput.style.color = '#333';
+                probInput.style.fontWeight = 'normal';
+            }
+        }
+    </script>
+</body>
+</html>
